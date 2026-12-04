@@ -1,10 +1,8 @@
-
 # ===== 1. Importer les bibliothèques =====
 import mlflow
 import mlflow.sklearn
 import pandas as pd
 from mlflow import MlflowClient
-
 from sklearn.ensemble import RandomForestClassifier
 
 # ===== 2. Se connecter au serveur MLflow lancé par Docker Compose =====
@@ -37,8 +35,10 @@ with mlflow.start_run():
 # ===== 6. Poser l'alias « champion » sur la version créée =====
 client = MlflowClient()
 
-version = client.search_model_versions("name='churn-model'")[0].version
+# On prend la version la plus récente (l'ordre de search_model_versions n'est pas garanti)
+versions = client.search_model_versions("name='churn-model'")
+version = max(int(v.version) for v in versions)
 
-client.set_registered_model_alias("churn-model", "champion", version)
+client.set_registered_model_alias("churn-model", "champion", str(version))
 
 print(f"Version {version} de churn-model enregistrée avec l'alias champion")
