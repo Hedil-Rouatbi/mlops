@@ -56,4 +56,4 @@ que les outils MLOps (MLflow, DVC…) permettent de résoudre.
 
 ## Auteur
 
-Hedil Rouatbi
+Hedil Rouatbi 5eme DS , G3
